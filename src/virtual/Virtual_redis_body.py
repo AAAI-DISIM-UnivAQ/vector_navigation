@@ -195,8 +195,22 @@ class VirtualBody:
                             "cmd", "value"
                         )
                         if cmd_bytes:
-                            cmd = cmd_bytes.decode("utf-8")
-                            self.move(cmd)
+                            idx = int(cmd_bytes.decode('ascii'))
+                            theta = self._my_sensors[idx][1]
+                            
+                            # Only save data if command was executed successfully
+                            if idx == 3:
+                                self.move(theta,0.3,0.3)
+        
+                            elif self.move(theta,1,0):
+                                time.sleep(0.5)
+                                # dataset_maker.dataset_update_maker(row_data, 'virtual_vector_cosin_store.csv')
+                                # Update previous measurement only when data is saved
+                                # self._prev_lidar_payload = vec.copy()
+                            else:
+                                print(
+                                    f"Comando {cmd_bytes} non eseguito - simulazione non pronta"
+                                )
                         # If cmd is None, just continue the loop
 
                     # Add small sleep to avoid busy waiting
@@ -223,7 +237,7 @@ class VirtualBody:
         omega = dtheta / T
         right = ((v + (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL)   # Scale ridotta
         left = ((v - (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL) 
-        print(f"cmd={dtheta}, θ={dtheta:.3f}, L/R={left:.1f}/{right:.1f}")
+        #print(f"cmd={dtheta}, θ={dtheta:.3f}, L/R={left:.1f}/{right:.1f}")
         return self.act([left, right])
 
     def start_simulation(self):

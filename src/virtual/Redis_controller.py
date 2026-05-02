@@ -1,3 +1,4 @@
+import random
 from typing import List  # Type hints per liste
 import math
 import numpy as np
@@ -104,7 +105,7 @@ class RedisController:
                     # STEP 1: Solo settori >= DMIN sono candidabili (maschera sicurezza)
                     candidates = [i for i in range(7) if ema[i] >= DMIN]
                     
-                    # STEP 2: TUTTI i contatori novelty crescono (non scelti → più attraenti)
+                    # STEP 2: TUTTI i contatori novelty crescono (non scelti ,più attraenti)
                     self.counter()
                     
                     if candidates:
@@ -153,7 +154,14 @@ class RedisController:
                                 )
                     
                     #dataset_maker.dataset_update_maker(row_data, CSV_FILE)
-                    
+                else: 
+                    if self._navigation: 
+                        similarity , selected_command = self.redis_vector_client.select_command_cosin_similarity(ema)
+                        if similarity < 0.60 : 
+                            selected_command = random.choice([0, 6])
+                        print(similarity,selected_command)
+                        self.redis_vector_client.redis_client.hset('cmd','value', selected_command)
+                        
                     
     def should_exit(self):
         """
