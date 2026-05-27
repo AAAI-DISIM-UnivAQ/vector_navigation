@@ -8,8 +8,8 @@ class Perceptions:
     def __init__(self):
         self._ema = []
         self._median = []
-        self.MAX_RANGE = 0.30  # ↑ Aumentato
-        self.MIN_RANGE = 0.10
+        self.MAX_RANGE = 0.30  #  Aumentato
+        self.MIN_RANGE = 0.20
         self.ALPHA = 0.4  # ↑ Più reattivo (meno lag)
 
     def clamp(self, distances):
@@ -23,7 +23,7 @@ class Perceptions:
             return  [0.0,0.0,0.0,self.MAX_RANGE,0.0,0.0,0.0]
             
         for idx,distance in enumerate(distances):
-            if distance >= self.MAX_RANGE or distance < self.MIN_RANGE:
+            if distance == 0.0:
                 distances[idx] = self.MAX_RANGE
         return distances        
          

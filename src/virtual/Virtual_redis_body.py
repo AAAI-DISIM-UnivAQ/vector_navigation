@@ -43,18 +43,19 @@ class VirtualBody:
         self._act_client = RemoteAPIClient()     # ANCHE questo è 23000!
         self._act_sim = self._act_client.getObject('sim')
         print("act_client attivato")
+        self._robot = self._act_sim.getObject('/dr12')
         self._left_joint = self._act_sim.getObject("./leftJoint_")
         self._right_joint = self._act_sim.getObject("./rightJoint_")
-        
         self._my_sensors = [
             (self._sensor_sim.getObject("./proximitySensor[0]"), self.polar(-65)),
             (self._sensor_sim.getObject("./proximitySensor[1]"), self.polar(-40)),
             (self._sensor_sim.getObject("./proximitySensor[2]"), self.polar(-20)),
             (self._sensor_sim.getObject("./proximitySensor[3]"),self.polar(0)),
-            (self._sensor_sim.getObject("./proximitySensor[4]"), self.polar(65)),
+            (self._sensor_sim.getObject("./proximitySensor[4]"), self.polar(20)),    
             (self._sensor_sim.getObject("./proximitySensor[5]"), self.polar(40)),
-            (self._sensor_sim.getObject("./proximitySensor[6]"), self.polar(20))
+            (self._sensor_sim.getObject("./proximitySensor[6]"), self.polar(65)),
         ]
+        
         self.zmq_lock = threading.Lock()
         self._distances = List
         self._navigation = auto_navigation
@@ -113,9 +114,15 @@ class VirtualBody:
         self._distances = []
         
         for s in self._my_sensors:
-            dist = self._sensor_sim.readProximitySensor(s[0])[1]
-            self._distances.append(dist)
             
+            dist = self._sensor_sim.readProximitySensor(s[0])[1]
+            
+            if dist >= 0.20 :
+                dist -= 0.20
+                self._distances.append(dist)
+                
+            else:    
+                self._distances.append(dist) 
         return self._distances    
             
     def send_sensors_data(self):
@@ -154,7 +161,7 @@ class VirtualBody:
 
             if not self._ready_cmd:
                 # Use get_message with timeout instead of blocking listen()
-                message = self._pub_sub.get_message(timeout=0.1)
+                message = self._pub_sub.get_message(timeout=0.05)
                 if message and message["type"] == "message":
                     ch = message["channel"].decode()
                     if ch == "cmd_ready":
@@ -175,42 +182,51 @@ class VirtualBody:
                             cmd = controller_data[b"cmd"]
                             idx = int(cmd.decode('ascii'))
                             theta = self._my_sensors[idx][1]
-                            
+                            print(f"theta index {idx}")
+                            orientamento_iniziale = self._act_sim.getObjectOrientation(self._my_sensors[3][0], -1)
+                            gamma_start = orientamento_iniziale[2]
+                            target = gamma_start + theta
+                            distanza_rimanente = theta
                             # Only save data if command was executed successfully
+                            
                             if idx == 3:
-                                self.move(theta)
-        
-                            elif self.move(theta,1,0):
-                                row_data = np.append(vec, theta).tolist()
-                                time.sleep(0.5)
-                                # dataset_maker.dataset_update_maker(row_data, 'virtual_vector_cosin_store.csv')
-                                # Update previous measurement only when data is saved
-                                # self._prev_lidar_payload = vec.copy()
+                                self.act([4,4])
+                                print(target)
                             else:
-                                print(
-                                    f"Comando {cmd} non eseguito - simulazione non pronta"
-                                )
+                                self.move(theta,0.8,0)
+                                time.sleep(0.85)
+                            """"
+                            while abs(distanza_rimanente) >= 0.01 :
+                                current_orientation = self._act_sim.getObjectOrientation(self._my_sensors[3][0], -1)
+                                distanza_rimanente = target - current_orientation[2]
+                                print(f"giro di {distanza_rimanente}  <= {theta}") """
+                                   
                     else:
                         cmd_bytes = self.redis_vector_client.redis_client.hget(
                             "cmd", "value"
                         )
+                        euler = self._act_sim.getObjectOrientation(self._robot, self._sensor_sim.handle_world)
                         if cmd_bytes:
                             idx = int(cmd_bytes.decode('ascii'))
                             theta = self._my_sensors[idx][1]
                             
                             # Only save data if command was executed successfully
+                            
                             if idx == 3:
-                                self.move(theta,0.3,0.3)
-        
-                            elif self.move(theta,1,0):
-                                time.sleep(0.5)
-                                # dataset_maker.dataset_update_maker(row_data, 'virtual_vector_cosin_store.csv')
-                                # Update previous measurement only when data is saved
-                                # self._prev_lidar_payload = vec.copy()
+                                self.move(theta,0.8,0.5)
+                                
                             else:
-                                print(
-                                    f"Comando {cmd_bytes} non eseguito - simulazione non pronta"
-                                )
+                               
+                                self.move(theta,0.8,0)
+                                while euler[2] <= theta :
+                                    print(f"giro di {euler[2]}  <= {theta}")
+                                    euler = self._act_sim.getObjectOrientation(self._robot, self._sensor_sim.handle_world)
+                                    
+                                    
+                                    # dataset_maker.dataset_update_maker(row_data, 'virtual_vector_cosin_store.csv')
+                                    # Update previous measurement only when data is saved
+                                    # self._prev_lidar_payload = vec.copy()
+                           
                         # If cmd is None, just continue the loop
 
                     # Add small sleep to avoid busy waiting
@@ -222,9 +238,6 @@ class VirtualBody:
         :param motor_speeds: list of values for motors
         :return: True if everything is ok
         """
-        
-       
-                
         self._act_sim.setJointTargetVelocity(self._left_joint, motor_speeds[0])
         self._act_sim.setJointTargetVelocity(self._right_joint, motor_speeds[1])
         return True
@@ -237,8 +250,8 @@ class VirtualBody:
         omega = dtheta / T
         right = ((v + (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL)   # Scale ridotta
         left = ((v - (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL) 
-        #print(f"cmd={dtheta}, θ={dtheta:.3f}, L/R={left:.1f}/{right:.1f}")
-        return self.act([left, right])
+        print(f"cmd={dtheta}, θ={dtheta:.3f}, L/R={left:.1f}/{right:.1f}")
+        return self.act([right, left])
 
     def start_simulation(self):
         """
