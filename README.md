@@ -1,4 +1,6 @@
 # vector_navigation
+visualizzatore come con il pepper 
+
 Vector Space Mobile Robot Navigation in 2D spaces
 
 n=7#numero di sensori 

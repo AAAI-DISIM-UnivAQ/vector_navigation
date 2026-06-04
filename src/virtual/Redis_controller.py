@@ -3,6 +3,7 @@ from typing import List  # Type hints per liste
 import math
 import numpy as np
 import redis
+import random
 
 import dataset_maker
 from redis_vector_client import RedisVectorClient
@@ -13,11 +14,11 @@ from virtual.Perceptions import Perceptions
 
 CMAX = 60  # Max valore novelty contatori (f * T_memoria)
 DMIN = 0.20  # Distanza minima sicurezza (settori < DMIN bloccati)
-DSAT = DMIN * 2  # Saturazione libertà (oltre = "ugualmente libero")
-WF = 0.8  # Peso libertà (dominante)
+DSAT = 0.30  # Saturazione libertà (oltre = "ugualmente libero")
+WF = 0.6  # Peso libertà (dominante)
 WN = 0.2  # Peso novelty (esplorazione moderata)
-WT = 0.65  # Peso istéresi (stabilità)
-CSV_FILE = "virtual_vector_cosin_store.csv"
+WT = 0.9  # Peso istéresi (stabilità)
+CSV_FILE = "vector_store_void_scene.csv"
 
 
 class RedisController:
@@ -108,11 +109,12 @@ class RedisController:
             if not self._navigation:
 
                 # STEP 1: Solo settori >= DMIN sono candidabili (maschera sicurezza)
-                candidates = [i for i in range(7) if ema[i] >= DMIN]
+                candidates = [i for i in range(7) if ema[i]]
 
                 # STEP 2: TUTTI i contatori novelty crescono (non scelti ,più attraenti)
                 self.counter()
-                print(f"candidati {candidates} su {ema} !!!!!!!")
+                #print(f"candidati {candidates} su {ema}!!!!!!!")
+                
                 if candidates:
                     # STEP 3: Calcola punteggio per sett. sicuri
                     scores = []
@@ -128,22 +130,23 @@ class RedisController:
                         h_i = abs(i - self.prev_idx) / 6.0
 
                         # PUNTEGGIO FINALE (bilancia i 3 obiettivi)
-                        s_i = WF * g_i + WN * n_i - WT * h_i
-                        if i == 3:
-                            s_i += 1.5 
-
+                        s_i = (WF * g_i )+ (WN * n_i) - (WT * h_i)
+                        
                         scores.append(s_i)
                     # STEP 4: Scegli sett. con max S(i)
+                    
                     i_star = candidates[scores.index(max(scores))]
 
+                    #print(f"{scores} MAX = {i_star}")
                 else:
                     # EMERGENCY: tutti bloccati meno bloccato
-                    print("eseguito")
-                    i_star = np.argmax(ema)
-
+                    """ print("eseguito")
+                    i_star = np.argmax(ema) """
+                    """ i_star = -1 """
+                
                 # STEP 5: Aggiorna stato per ciclo successivo
                 self.saturation_reset(i_star)
-
+                
                 row_data = [f"{x:.6f}" for x in ema]
 
                 row_data.append(str(i_star))
@@ -159,7 +162,7 @@ class RedisController:
                     },
                 )
 
-                # dataset_maker.dataset_update_maker(row_data, CSV_FILE)
+                dataset_maker.dataset_update_maker(row_data, CSV_FILE)
             else:
                 if self._navigation:
                     similarity, selected_command = (

@@ -56,6 +56,7 @@ class VirtualBody:
             (self._sensor_sim.getObject("./proximitySensor[6]"), self.polar(65)),
         ]
         
+        
         self.zmq_lock = threading.Lock()
         self._distances = List
         self._navigation = auto_navigation
@@ -71,7 +72,7 @@ class VirtualBody:
         self._simulation_running = False
         self._prev_lidar_payload = None  # None indicates no previous measurement saved
         self._simulation_running = False
-        self._my_deg_position = 0
+        
         
 
     def start_threads(self):
@@ -108,7 +109,7 @@ class VirtualBody:
             self._cmd_thread.join()
 
     def polar(self, deg):
-        return deg * (math.pi / 180)
+        return (deg * (math.pi / 180)) 
 
     def read_seansors(self):
         self._distances = []
@@ -116,13 +117,8 @@ class VirtualBody:
         for s in self._my_sensors:
             
             dist = self._sensor_sim.readProximitySensor(s[0])[1]
-            
-            if dist >= 0.20 :
-                dist -= 0.20
-                self._distances.append(dist)
-                
-            else:    
-                self._distances.append(dist) 
+            self._distances.append(dist)   
+                 
         return self._distances    
             
     def send_sensors_data(self):
@@ -183,24 +179,75 @@ class VirtualBody:
                             idx = int(cmd.decode('ascii'))
                             theta = self._my_sensors[idx][1]
                             print(f"theta index {idx}")
-                            orientamento_iniziale = self._act_sim.getObjectOrientation(self._my_sensors[3][0], -1)
-                            gamma_start = orientamento_iniziale[2]
-                            target = gamma_start + theta
-                            distanza_rimanente = theta
-                            # Only save data if command was executed successfully
-                            
                             if idx == 3:
                                 self.act([4,4])
-                                print(target)
                             else:
+                                
+                                self.act([0,0])
+                                # 1. Posa attuale
+                                euler = self._act_sim.getObjectOrientation(self._robot, -1)[0]
+                                
                                 self.move(theta,0.8,0)
-                                time.sleep(0.85)
-                            """"
-                            while abs(distanza_rimanente) >= 0.01 :
-                                current_orientation = self._act_sim.getObjectOrientation(self._my_sensors[3][0], -1)
-                                distanza_rimanente = target - current_orientation[2]
-                                print(f"giro di {distanza_rimanente}  <= {theta}") """
-                                   
+                                """ if theta <= 0:                
+                                    self.act([1,-1])
+                                else :
+                                    self.act([-1,1])
+                                        """
+                                self._act_sim.step()
+                                current = self._act_sim.getObjectOrientation(self._robot, -1)[0]
+                                diff = euler - current
+                                target = theta - diff
+                                print(target)
+                                if abs(target) <= 0.05:
+                                    print(target)
+                                    print("target")
+                                    
+                                    
+                                    
+                                """ pose = self._act_sim.getObjectPose(self._robot, -1)
+
+                                # 2. Rotazione corretta su asse Z (Gamma)
+                                # theta deve essere in RADIANTI
+                                rot_pose = self._act_sim.buildPose([0,0,0], [theta, 0, 0])
+                                target_pose = self._act_sim.multiplyPoses(pose, rot_pose)
+
+                                # 3. Inizializzazione con limiti più realistici
+                                motion = self._act_sim.moveToPose_init({
+                                                'object': self._robot,
+                                                'targetPose': target_pose,
+                                                'maxVel':   [0.2, 0.2, 0.2, 1.0],   # Aumentato
+                                                'maxAccel': [0.1, 0.1, 0.1, 0.5],   # Aumentato
+                                                'maxJerk':  [0.05, 0.05, 0.05, 0.1], # Aumentato
+                                                'relObject': -1
+                                                })
+
+                                while True:
+                                    result = self._act_sim.moveToPose_step(motion)
+                                    done = result[0] if isinstance(result, (list, tuple)) else result.get('done', False)
+                                    if done:
+                                        break 
+
+                                self._act_sim.moveToPose_cleanup(motion) """
+                                """  pose = self._act_sim.getObjectPose(self._robot, -1)
+                                rot_pose = self._act_sim.buildPose([0, 0, 0], [theta, 0, 0])
+                                target_pose = self._act_sim.multiplyPoses(pose, rot_pose)
+
+                                motion = self._act_sim.moveToPose_init({
+                                                'object': self._robot,
+                                                'targetPose': target_pose,
+                                                'maxVel':   [0.01, 0.01, 0.01, 0.70],
+                                                'maxAccel': [0.004, 0.004, 0.004, 0.10],
+                                                'maxJerk':  [0.0015, 0.0015, 0.0015, 0.025],
+                                                'relObject': -1
+                                                })
+                                
+                                while True:
+                                    result = self._act_sim.moveToPose_step(motion)
+                                    done = result[0] if isinstance(result, (list, tuple)) else result.get('done', False)
+                                    if done:
+                                        break 
+
+                                self._act_sim.moveToPose_cleanup(motion) """
                     else:
                         cmd_bytes = self.redis_vector_client.redis_client.hget(
                             "cmd", "value"
@@ -243,10 +290,77 @@ class VirtualBody:
         return True
            
 
-        
+    
 
-    def move(self, dtheta, T=0.5, v=0.5):
+    def move_to_theta_targhet(self, theta):
+        # ==========================================
+        # 1. FARE LA TARA (Appena inizia la funzione)
+        # ==========================================
+        # Prendiamo la posizione e l'orientamento ASSOLUTI attuali del robot...
         
+        self._handle_dummy_tara = self._act_sim.createDummy(0.01) 
+        
+        current_ori_world = self._act_sim.getObjectOrientation(self._robot, -1)  
+        # ...e ci "teletrasportiamo" sopra il dummy di tara.
+        # Ora il Dummy è il nostro NUOVO PUNTO ZERO.
+        self._act_sim.setObjectOrientation(self._handle_dummy_tara, -1, current_ori_world)
+        
+        # Un piccolo step per essere sicuri che il simulatore registri lo spostamento del Dummy
+        self._act_sim.step()
+
+        # ==========================================
+        # 2. LOOP DI MOVIMENTO
+        # ==========================================
+        while True:
+            # Chiediamo l'orientamento del robot RISPETTO AL DUMMY.
+            # Poiché il dummy è la nostra tara, questo valore parte da 0.0!
+            diff = self._act_sim.getObjectOrientation(self._robot, self._handle_dummy_tara)[2]
+            
+            # Calcoliamo quanto manca al target
+            errore = diff - theta
+            errore = math.atan2(math.sin(errore), math.cos(errore))
+            # Se siamo vicini al target (tolleranza 0.01 radianti ≈ 0.5 gradi), ci fermiamo
+            if abs(errore) <= 0.01:
+                self.act([0, 0])
+                self._act_sim.removeObjects([self._handle_dummy_tara])
+                break
+                
+            # Scegliamo la direzione dei motori in base al segno dell'errore
+            if errore < 0:
+                self.act([0.5, -0.5])   # Gira a destra/sinistra
+            else:
+                self.act([-0.5, 0.5])   # Gira nella direzione opposta
+                
+            self._act_sim.step()
+            print(f"Angolo percepito (dalla tara): {diff:.3f} | Target: {theta} | Errore: {errore:.3f}")
+    """ def move_to_theta_targhet(self, theta):
+        
+        start_orientation = self._act_sim.getObjectOrientation(self._robot, -1)[2]
+
+        while True:
+            # 2. Leggi l'orientamento attuale
+            current_orientation = self._act_sim.getObjectOrientation(self._robot, -1)[2]
+            
+            # 3. Calcola la differenza relativa (gestendo il wrap-around)
+            diff = current_orientation - start_orientation
+            # Normalizza l'angolo tra -pi e +pi per evitare loop infiniti
+            diff = (diff + math.pi) % (2 * math.pi) - math.pi
+            
+            # 4. Verifica il target
+            if abs(diff - theta) < 0.01:
+                self.act([0,0])
+                break
+            
+            if theta < 0:
+                self.act([4, -4])
+            else:
+                self.act([-4, 4])
+            # ... resto della logica di movimento ...
+            self._act_sim.step() # Fondamentale [6] """     
+            
+            
+    def move(self, dtheta, T=0.5, v=0.5): 
+        #current_rad = (2(RAY_WHEEL*v)/DISTANCE_WHEEL) * 0.0001
         omega = dtheta / T
         right = ((v + (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL)   # Scale ridotta
         left = ((v - (DISTANCE_WHEEL/2)*omega) / RAY_WHEEL) 

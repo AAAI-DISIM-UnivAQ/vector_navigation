@@ -1,0 +1,12 @@
+{
+  "configurations": [
+
+    {
+      "name": "Python Debugger: vector_navigation",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "python": "/Volumes/DockCase DSWC1P Media/VENV/rumba_nav/bin/python3.14"
+    }
+  ]
+}
