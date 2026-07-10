@@ -83,10 +83,6 @@ pip install -R requirements.txt
 
 1. **Launch CoppeliaSim**: Open your simulator environment, load your target scene in the model directory
 2. **Start the Docker Redis Container**: Run the Alpine-based initialization command outlined in the Infrastructure section.
-3. **Start the Docker Redis Container**: Run the Alpine-based initialization command outlined in the Infrastructure section.
-4. **Run the Data Setup (If starting a new run)**:
-   If you are starting a fresh session or have updated your data models, run this script to upload, normalize, and index your CSV training dataset onto the Redis server:
-   ```bash
-   python start_train.py
-
-```
+3.**Run start_exploration.py:** if you want to start the exploration
+4.**Run start_train.py:** this script must be launched in case of a new exploration to load the dataset onto the Redis server.
+5.**Run start_navigation.py:** starts the kNN navigation
