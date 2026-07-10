@@ -1,7 +1,3 @@
-Ecco un file `README.md` completo, strutturato e pronto per il tuo progetto. È scritto in un inglese chiaro e accessibile, con tutte le istruzioni necessarie per configurare il container Docker basato su Alpine 3.22 ed eseguire gli script dell'architettura robotica.
-
----
-
 # Features Navigator - Autonomous Robot Simulation with Redis
 
 This project implements a modular, reactive navigation architecture for a simulated robot (`dr12`) interacting with the **CoppeliaSim** simulator. The core system relies on a **Redis database architecture** serving as a high-speed data bus and vector store for real-time sensor processing, feature extraction, and obstacle avoidance control loops.
