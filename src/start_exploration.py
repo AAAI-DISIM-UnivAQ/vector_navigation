@@ -1,8 +1,10 @@
 """
 Main script that starts the simulation, the sensor data 
 sending thread, and the controller that receives commands 
-from Redis to guide the robot.
-The human navigation is manual, so the robot is controlled by the keyboard.
+from Redis to guide the robot.This script launches the 
+greedy exploration algoritm.
+
+
 """
 
 import time

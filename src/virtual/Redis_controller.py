@@ -1,30 +1,29 @@
 import random
-from typing import List  # Type hints per liste
+from typing import List  # Type hints for lists
 import math
 import numpy as np
 import redis
 import random
 
 import dataset_maker
-from redis_vector_client import RedisVectorClient
+from Redis_vector_client import RedisVectorClient
 from virtual.Perceptions import Perceptions
 
-# PARAMETRI GLOBALI (tuning facile)
+# GLOBAL PARAMETERS (easy tuning)
 
-
-CMAX = 60  # Max valore novelty contatori (f * T_memoria)
-DMIN = 0.20  # Distanza minima sicurezza (settori < DMIN bloccati)
-DSAT = 0.30  # Saturazione libertà (oltre = "ugualmente libero")
-WF = 0.6  # Peso libertà (dominante)
-WN = 0.2  # Peso novelty (esplorazione moderata)
-WT = 0.9  # Peso istéresi (stabilità)
-CSV_FILE = "vector_store_void_scene.csv"
+CMAX = 60  # Max value for novelty counters (f * memory_T)
+DMIN = 0.20  # Minimum safety distance (sectors < DMIN are blocked)
+DSAT = 0.30  # Freedom saturation (beyond this = equally free)
+WF = 0.75  # Freedom weight (dominant factor)
+WN = 0.6  # Novelty weight (moderate exploration)
+WT = 0.9  # Hysteresis weight (stability factor)
+CSV_FILE = "vector_store.csv"
 
 
 class RedisController:
     """
-    Controller reattivo greedy con novelty + isteresi per esplorazione/avoidance.
-    Sceglie settore libero con max S(i) = libertà + novelty - penalità_cambio.
+    Reactive greedy controller with novelty + hysteresis for exploration/avoidance.
+    Selects the free sector with max S(i) = freedom + novelty - direction_change_penalty.
     """
 
     def __init__(self, auto_navigation: bool = True):
@@ -36,34 +35,33 @@ class RedisController:
         self._ready = False
         self._should_exit = False
         self._my_perc = Perceptions()
-        # STATO PERSISTENTE
-        self._theta_selected = [
-            0
-        ] * 7  # Contatori novelty per settore (tutti partono a 0)
-        self.prev_idx = 3  # Ultimo settore scelto (iniziale: centro)
+        
+        # PERSISTENT STATE
+        self._theta_selected = [0] * 7  # Novelty counters per sector (all start at 0)
+        self.prev_idx = 3  # Last chosen sector (initial: center)
 
     def counter(self):
         """
-        STEP 1: Aggiorna novelty TUTTI i settori.
-        Ogni step non scelto, c[i] cresce (diventa più "novità").
-        Saturazione a CMAX evita overflow.
+        STEP 1: Update novelty for ALL sectors.
+        Every sector not chosen grows in value (becomes more novel).
+        Saturation at CMAX prevents overflow.
         """
         for idx, counter in enumerate(self._theta_selected):
             self._theta_selected[idx] = min(counter + 1, CMAX)
 
     def saturation_reset(self, idx):
         """
-        STEP 4: Reset morbido novelty del settore SCELTO.
-        prev_idx salvato per isteresi prossimo ciclo.
-        *=0.9 mantiene un po' memoria (reset aggressivo sarebbe =0).
+        STEP 4: Soft reset of the novelty counter for the CHOSEN sector.
+        Saves prev_idx for the hysteresis check in the next cycle.
+        Using *= 0.9 retains some memory (an aggressive reset would be = 0).
         """
         self.prev_idx = idx
         self._theta_selected[idx] *= 0.9
 
     def get_sensors_data(self):
         """
-        TODO: Lettura sensori da Redis (distanza raw 7 settori).
-        Da clampare e filtrare prima di _get_ema().
+        Read raw distance data for the 7 sectors from Redis.
+        Data needs to be clamped and filtered before calling _get_ema().
         """
         vector_bytes = self.redis_vector_client.redis_client.hget(
             "sensors_data", "data"
@@ -72,105 +70,101 @@ class RedisController:
 
     def _get_ema(self):
         """
-        TODO: Get distanze FILTRATE (median3 + EMA) da Perceptions.
-        Input: array 7 float [m] post-filtro.
+        Get FILTERED distances (median3 + EMA) from Perceptions.
+        Output: 7-float array [meters] after filtering.
         """
-
         clamped = self._my_perc.clamp(self.get_sensors_data())
-        ema = self._my_perc.ema_filter(clamped)  # Placeholder (test con valori fissi)
-
+        ema = self._my_perc.ema_filter(clamped)  # Placeholder (test with fixed values)
         return ema
 
     def obstacle_avoidance(self):
         """
-        CORE: Algoritmo greedy reattivo.
-        1) Maschera sicurezza → candidates (settori liberi)
-        2) Aggiorna novelty (TUTTI invecchiano)
-        3) Calcola S(i) = libertà + novelty - isteresi per candidates
-        4) Scegli i* = argmax S(i)
-        5) Reset stato scelto
+        CORE: Reactive greedy algorithm.
+        1) Safety mask -> candidates (free sectors)
+        2) Update novelty counters (ALL sectors age)
+        3) Calculate S(i) = freedom + novelty - hysteresis for candidates
+        4) Choose i_star = argmax S(i)
+        5) Reset the state of the chosen sector
         """
 
         if not self._ready:
             # Wait for the sensors data to be ready.
             # Use get_message with timeout instead of blocking listen()
-
             message = self._pubsub.get_message(timeout=0.05)
             if message and message["type"] == "message":
-
                 self._ready = True
                 self._redis_client.publish("cmd_ready", "1")
                 print("cmd_ready")
 
         else:
-            ema = self._get_ema()  # Distanze filtrate [m]
-            row_data = self.get_sensors_data()
-
+            ema = self._get_ema()  # Filtered distances in meters
+            print(ema)
+            
             if not self._navigation:
-
-                # STEP 1: Solo settori >= DMIN sono candidabili (maschera sicurezza)
+                # STEP 1: Only sectors >= DMIN are eligible (safety mask)
                 candidates = [i for i in range(7) if ema[i]]
 
-                # STEP 2: TUTTI i contatori novelty crescono (non scelti ,più attraenti)
+                # STEP 2: ALL novelty counters grow (unchosen means more attractive)
                 self.counter()
-                #print(f"candidati {candidates} su {ema}!!!!!!!")
                 
                 if candidates:
-                    # STEP 3: Calcola punteggio per sett. sicuri
+                    # STEP 3: Calculate target score for safe sectors
                     scores = []
-                    for i in candidates:
-                        # Libertà normalizzata [0,1] (satura a DSAT)
+                    if any(abs(0.3 - i) >= 0.01 for i in ema):
+                     
+                        for i in candidates:
+                            # Normalized freedom [0,1] (saturates at DSAT)
+                            g_i = min(ema[i], DSAT) / DSAT
 
-                        g_i = min(ema[i], DSAT) / DSAT
+                            # Normalized novelty [0,1] (time elapsed since last use)
+                            n_i = self._theta_selected[i] / CMAX
 
-                        # Novelty normalizzata [0,1] (tempo da ultimo uso)
-                        n_i = self._theta_selected[i] / CMAX
+                            # Hysteresis: penalty for changing direction [0,1]
+                            h_i = abs(i - self.prev_idx) / 6.0
 
-                        # Isteresi: penalità cambio direzione [0,1]
-                        h_i = abs(i - self.prev_idx) / 6.0
-
-                        # PUNTEGGIO FINALE (bilancia i 3 obiettivi)
-                        s_i = (WF * g_i )+ (WN * n_i) - (WT * h_i)
-                        
-                        scores.append(s_i)
-                    # STEP 4: Scegli sett. con max S(i)
-                    
-                    i_star = candidates[scores.index(max(scores))]
-
-                    #print(f"{scores} MAX = {i_star}")
-                else:
-                    # EMERGENCY: tutti bloccati meno bloccato
-                    """ print("eseguito")
-                    i_star = np.argmax(ema) """
-                    """ i_star = -1 """
+                            # FINAL SCORE (balances the 3 objectives)
+                            s_i = (WF * g_i) + (WN * n_i) - (WT * h_i)
+                            scores.append(s_i)
+                            
+                        # STEP 4: Choose sector with max S(i)
+                        i_star = candidates[scores.index(max(scores))]
+                    else:
+                        # Default to center if all paths are equally open/clear
+                        i_star = 3
                 
-                # STEP 5: Aggiorna stato per ciclo successivo
+                # STEP 5: Update state for the next execution cycle
                 self.saturation_reset(i_star)
                 
+                # Format float values for CSV recording
                 row_data = [f"{x:.6f}" for x in ema]
-
                 row_data.append(str(i_star))
 
-                # print(f"row_dat :{row_data}")
+                # Serialize the sensor array into raw bytes
                 ema_bytes = np.array(ema, dtype=np.float32).tobytes()
 
+                # Update the active exploration command and vectors in Redis
                 self.redis_vector_client.redis_client.hset(
                     "exploration",
                     mapping={
-                        "vec": ema_bytes,  # Vettore sensori (1444 bytes)
-                        "cmd": str(i_star),  # theta sensor
+                        "vec": ema_bytes,  # Sensor vector bytes
+                        "cmd": str(i_star),  # Selected target sensor index
                     },
                 )
 
+                # Save the execution frame to the external dataset
                 dataset_maker.dataset_update_maker(row_data, CSV_FILE)
             else:
+                # Autonomous navigation fallback based on data vector similarity matching
                 if self._navigation:
                     similarity, selected_command = (
                         self.redis_vector_client.select_command_cosin_similarity(ema)
                     )
+                    
+                    # Safe check if data match confidence is below 60 percent
                     if similarity < 0.60:
                         print(f"{similarity} < 0.6")
                         selected_command = random.choice([0, 6])
+                        
                     print(f"sim:{similarity} per il comando {selected_command}")
                     self.redis_vector_client.redis_client.hset(
                         "cmd", "value", selected_command

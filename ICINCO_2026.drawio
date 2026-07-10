@@ -1,0 +1,243 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Pagina-1" id="fCK98SCxP1YbVeL3MMCE">
+    <mxGraphModel dx="1720" dy="1047" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="5tmAukwdm82SIphu-lew-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="290" width="355" x="435" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="230" width="370" x="427.5" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-20" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;VirtualRobot&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="30" x="600" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-24" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Redis_controller&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="522.5" y="795" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-26" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;entryX=0;entryY=0.3333333333333333;entryDx=0;entryDy=0;entryPerimeter=0;" target="5tmAukwdm82SIphu-lew-20" value="&lt;span style=&quot;caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-family: Helvetica; font-size: 15px; font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: center; text-indent: 0px; text-transform: none; white-space: nowrap; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; background-color: rgb(255, 255, 255); text-decoration: none; float: none; display: inline !important;&quot;&gt;execute command&lt;/span&gt;">
+          <mxGeometry relative="1" x="0.6031" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="710" y="330" />
+              <mxPoint x="710" y="420" />
+              <mxPoint x="540" y="420" />
+              <mxPoint x="540" y="604" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-27" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;font size=&quot;4&quot;&gt;Redis_body&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="510" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-42" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="560" width="380" x="870" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-31" parent="5tmAukwdm82SIphu-lew-42" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="560" width="380" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-32" parent="5tmAukwdm82SIphu-lew-42" style="rounded=1;whiteSpace=wrap;html=1;" value="&lt;font size=&quot;4&quot;&gt;Redis server &amp;amp; cloud on Docker&lt;/font&gt;" vertex="1">
+          <mxGeometry height="50" width="280" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-34" parent="5tmAukwdm82SIphu-lew-42" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;sensors_ready_channel&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="227.5" x="62.5" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-35" parent="5tmAukwdm82SIphu-lew-42" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="&lt;font size=&quot;4&quot;&gt;cmd_ready_channel&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="227.5" x="60" y="264" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-37" parent="5tmAukwdm82SIphu-lew-42" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font size=&quot;4&quot;&gt;Redis hash sensors_data&amp;nbsp;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="222.5" x="68.75" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-40" parent="5tmAukwdm82SIphu-lew-42" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;font size=&quot;4&quot;&gt;Redis hash cmd&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="222.5" x="65" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-80" parent="5tmAukwdm82SIphu-lew-42" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="&lt;span style=&quot;font-size: 18px;&quot;&gt;Redis index vectors store&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="222.5" x="78.75" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-41" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;curved=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;startArrow=classic;startFill=1;endArrow=none;endFill=0;" target="5tmAukwdm82SIphu-lew-20">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="200" />
+              <mxPoint x="280" y="200" />
+              <mxPoint x="280" y="350" />
+              <mxPoint x="615" y="350" />
+            </Array>
+            <mxPoint x="820" y="450" as="sourcePoint" />
+            <mxPoint x="280" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-57" connectable="0" parent="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;get data&lt;/span&gt;" vertex="1">
+          <mxGeometry x="310" y="250" as="geometry">
+            <mxPoint x="-21" y="55" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-59" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=1;fillColor=#f8cecc;strokeColor=#050202;strokeWidth=2;" target="5tmAukwdm82SIphu-lew-35">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="360" y="835" />
+              <mxPoint x="360" y="690" />
+              <mxPoint x="740" y="690" />
+              <mxPoint x="740" y="564" />
+            </Array>
+            <mxPoint x="1162.7499999999968" y="890.5" as="sourcePoint" />
+            <mxPoint x="680" y="1271" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-61" connectable="0" parent="5tmAukwdm82SIphu-lew-59" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;send cmd ready&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0962" y="-17" as="geometry">
+            <mxPoint x="5" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-63" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;curved=1;fillColor=#f8cecc;strokeColor=#050202;strokeWidth=2;" target="5tmAukwdm82SIphu-lew-27">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1158" y="564" />
+              <mxPoint x="1158" y="570" />
+              <mxPoint x="1290" y="570" />
+              <mxPoint x="1290" y="180" />
+              <mxPoint x="664" y="180" />
+            </Array>
+            <mxPoint x="1582.7499999999968" y="800.5" as="sourcePoint" />
+            <mxPoint x="1100" y="1181" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-64" connectable="0" parent="5tmAukwdm82SIphu-lew-63" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Recive cmd ready&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6707" as="geometry">
+            <mxPoint x="178" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-65" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=none;startFill=0;fillColor=#008a00;strokeColor=#B85450;strokeWidth=2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="5tmAukwdm82SIphu-lew-24">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1280" y="670" />
+              <mxPoint x="1280" y="1020" />
+              <mxPoint x="612" y="1020" />
+            </Array>
+            <mxPoint x="870" y="690" as="sourcePoint" />
+            <mxPoint x="810" y="1280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-66" connectable="0" parent="5tmAukwdm82SIphu-lew-65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;sensors data_hget&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2489" y="18" as="geometry">
+            <mxPoint x="-21" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-58" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;curved=1;fillColor=#f8cecc;strokeColor=#050202;strokeWidth=2;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1231" y="490" />
+              <mxPoint x="1231" y="870" />
+              <mxPoint x="750" y="870" />
+              <mxPoint x="750" y="863" />
+            </Array>
+            <mxPoint x="1158.7499999999968" y="482.5" as="sourcePoint" />
+            <mxPoint x="680" y="863" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-60" connectable="0" parent="5tmAukwdm82SIphu-lew-58" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;Recive sensors ready&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6707" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-67" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=classic;startFill=1;fillColor=#008a00;strokeColor=#B85450;strokeWidth=2;endArrow=none;endFill=0;" target="5tmAukwdm82SIphu-lew-24">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1084" y="660" as="sourcePoint" />
+            <mxPoint x="860" y="1100" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-68" connectable="0" parent="5tmAukwdm82SIphu-lew-67" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;KNN query&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2489" y="18" as="geometry">
+            <mxPoint x="-17" y="-56" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-71" connectable="0" parent="5tmAukwdm82SIphu-lew-67" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;cmd hset&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2579" y="12" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-69" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=classic;startFill=1;fillColor=#008a00;strokeColor=#B85450;strokeWidth=2;endArrow=none;endFill=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="5tmAukwdm82SIphu-lew-40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="330" />
+              <mxPoint x="740" y="200" />
+              <mxPoint x="1360" y="200" />
+              <mxPoint x="1360" y="740" />
+            </Array>
+            <mxPoint x="1843" y="720" as="sourcePoint" />
+            <mxPoint x="1530" y="775" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-72" connectable="0" parent="5tmAukwdm82SIphu-lew-69" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;cmd hget&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4417" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-75" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=classic;startFill=1;fillColor=#008a00;strokeColor=#B85450;strokeWidth=2;endArrow=none;endFill=0;entryX=1;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" target="5tmAukwdm82SIphu-lew-27">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="963" y="330" as="sourcePoint" />
+            <mxPoint x="650" y="385" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-76" connectable="0" parent="5tmAukwdm82SIphu-lew-75" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;KNN query&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2489" y="18" as="geometry">
+            <mxPoint x="-17" y="-56" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-78" connectable="0" parent="5tmAukwdm82SIphu-lew-75" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;sensors hset&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2918" y="-51" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-79" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="290" width="355" x="20" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-81" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;Redis_vector_client&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="220" x="87.5" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-21" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=classic;startFill=1;fillColor=#008a00;strokeColor=#B85450;strokeWidth=2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="5tmAukwdm82SIphu-lew-81">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="400" />
+              <mxPoint x="830" y="160" />
+              <mxPoint x="190" y="160" />
+              <mxPoint x="190" y="330" />
+              <mxPoint x="198" y="330" />
+            </Array>
+            <mxPoint x="927.2500000000005" y="395" as="sourcePoint" />
+            <mxPoint x="400.63" y="329.9999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-22" connectable="0" parent="5tmAukwdm82SIphu-lew-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;KNN query&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2489" y="18" as="geometry">
+            <mxPoint x="192" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-82" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;curved=1;startArrow=classic;startFill=1;fillColor=#008a00;strokeColor=#050202;strokeWidth=2;endArrow=none;endFill=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;exitX=0;exitY=0;exitDx=0;exitDy=0;" target="5tmAukwdm82SIphu-lew-81">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1133" y="730" as="sourcePoint" />
+            <mxPoint x="820" y="785" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-83" connectable="0" parent="5tmAukwdm82SIphu-lew-82" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;font-size: 15px;&quot;&gt;get cmd from&amp;nbsp;cousin similarity&lt;/span&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2489" y="18" as="geometry">
+            <mxPoint x="80" y="-61" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-85" edge="1" parent="1" source="5tmAukwdm82SIphu-lew-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;curved=1;fillColor=#f8cecc;strokeColor=#050202;strokeWidth=2;" target="5tmAukwdm82SIphu-lew-34">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="490" />
+            </Array>
+            <mxPoint x="983" y="841" as="sourcePoint" />
+            <mxPoint x="1390" y="570" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5tmAukwdm82SIphu-lew-86" connectable="0" parent="5tmAukwdm82SIphu-lew-85" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;font style=&quot;font-size: 15px;&quot;&gt;send sensors ready&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.0962" y="-17" as="geometry">
+            <mxPoint x="66" y="-37" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

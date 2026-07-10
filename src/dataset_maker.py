@@ -9,7 +9,7 @@ def dataset_update_maker(new_data, file_name):
     # Check if the file already exists
     headers = []
     
-    # new_data should have 36 distance values + 1 command = 37 total
+    # new_data should have 7 ema data from distances + 1 sector choice = ()
     # Angles are implicit from index (0-35, each representing 10 degrees)
     num_distances = len(new_data) - 1  # Exclude command
     
