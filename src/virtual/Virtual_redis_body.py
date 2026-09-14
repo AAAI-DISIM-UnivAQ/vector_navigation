@@ -5,8 +5,7 @@ from typing import List
 import redis
 from coppeliasim_zmqremoteapi_client import RemoteAPIClient
 import numpy as np
-
-from Redis_vector_client import RedisVectorClient
+from src.redis_vector_client import RedisVectorClient
 
 # Robot physical parameters for differential drive kinematics
 RAY_WHEEL = 0.0375
@@ -55,6 +54,20 @@ class VirtualBody:
         self._left_joint = self._act_sim.getObject("./leftJoint_")
         self._right_joint = self._act_sim.getObject("./rightJoint_")
         
+  
+    
+                
+                
+        self.trailContainer = self._sensor_sim.addDrawingObject(
+                self._sensor_sim.drawing_linestrip, 
+                3.0,                  
+                0.0, 
+                -1,                   
+                100000,                 
+                [1.0, 1.0, 0.0]      
+            )
+    
+        self.lastPos = self._sensor_sim.getObjectPosition(self._robot, -1)
         # Map proximity sensor handles to their respective angular positions in radians
         self._my_sensors = [
             (self._sensor_sim.getObject("./proximitySensor[0]"), self.polar(-65)),
@@ -123,7 +136,7 @@ class VirtualBody:
         self._distances = []
         for s in self._my_sensors:
             dist = self._sensor_sim.readProximitySensor(s[0])[1]
-            self._distances.append(dist)   
+            self._distances.append(dist)       
         return self._distances    
             
     def send_sensors_data(self):
@@ -152,7 +165,8 @@ class VirtualBody:
             sensor_data = self.read_seansors()
             if sensor_data is not None:
                 arr = np.array(sensor_data, dtype=np.float32).tobytes()
-                self.redis_vector_client.redis_client.hset('sensors_data', 'data', arr)       
+                self.redis_vector_client.redis_client.hset('sensors_data', 'data', arr)
+                self.update_trail()       
 
     def get_cmd(self, stop_event):
         # Main input parsing loop running on a dedicated thread
@@ -217,6 +231,7 @@ class VirtualBody:
                                 self.move(theta, 0.8, 0)  # Perform rotational adjustment
                                 
                     # Add small sleep to avoid busy waiting and minimize high CPU load
+                    
                     time.sleep(0.01)
 
     def act(self, motor_speeds: List[float]):
@@ -229,6 +244,20 @@ class VirtualBody:
         self._act_sim.setJointTargetVelocity(self._right_joint, motor_speeds[1])
         return True
 
+    def update_trail(self):
+            """Calcola la posizione attuale del robot e disegna la traccia rossa."""
+            if not self._simulation_running:
+                return
+            
+            currentPos = self._sensor_sim.getObjectPosition(self._robot, -1)
+            
+            # Aggiunge il segmento (x1, y1, z1, x2, y2, z2) se il robot si è mosso
+            lineSegment = [
+                self.lastPos[0], self.lastPos[1], self.lastPos[2],
+                currentPos[0], currentPos[1], currentPos[2]
+            ]
+            self._sensor_sim.addDrawingObjectItem(self.trailContainer, lineSegment)
+            self.lastPos = currentPos
 
     def move(self, dtheta, T=0.5, v=0.5): 
         # Calculate angular velocity required to achieve rotation within time horizon T
@@ -254,9 +283,15 @@ class VirtualBody:
         self._act_sim.setJointTargetVelocity(self._left_joint, 0)
         self._act_sim.setJointTargetVelocity(self._right_joint, 0)
 
+    
     def stop_simulation(self):
         self._simulation_running = False
         try:
+            # Rimuove l'oggetto grafico della scia da CoppeliaSim
+            if hasattr(self, 'trailContainer') and self.trailContainer is not None:
+                self._sensor_sim.removeDrawingObject(self.trailContainer)
+                self.trailContainer = None
+                print("Scia rossa rimossa.")
             # Halt system velocities and trigger system simulator shutdown sequence
             self._act_sim.setJointTargetVelocity(self._left_joint, 0)
             self._act_sim.setJointTargetVelocity(self._right_joint, 0)

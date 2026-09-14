@@ -5,9 +5,9 @@ import numpy as np
 import redis
 import random
 
-import dataset_maker
-from Redis_vector_client import RedisVectorClient
-from virtual.Perceptions import Perceptions
+import src.dataset_maker as dataset_maker
+from src.redis_vector_client import RedisVectorClient
+from src.virtual.Perceptions import Perceptions
 
 # GLOBAL PARAMETERS (easy tuning)
 
