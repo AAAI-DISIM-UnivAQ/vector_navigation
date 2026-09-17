@@ -9,7 +9,7 @@ greedy exploration algoritm.
 
 import time
 from virtual.Virtual_redis_body import VirtualBody
-from virtual.Redis_controller import RedisController
+from Redis_controller import RedisController
 
 
 if __name__ == "__main__":

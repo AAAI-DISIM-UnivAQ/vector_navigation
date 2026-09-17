@@ -9,7 +9,7 @@ kNN navigation algoritm.
 
 import time
 from src.virtual.Virtual_redis_body import VirtualBody
-from src.virtual.Redis_controller import RedisController
+from Redis_controller import RedisController
 
 
 if __name__ == "__main__":
