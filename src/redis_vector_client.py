@@ -33,7 +33,7 @@ class RedisVectorClient:
         ]
         
         # Load local storage and initialize the binary Redis client connection
-        self.vector_store = pd.read_csv("virtual_vector_cosin_store.csv", float_precision="round_trip")
+        self.vector_store = pd.read_csv("vectors_store.csv", float_precision="round_trip")
         self.redis_client = redis.Redis(host='localhost', port=6379, decode_responses=False)
         self.index_name = "virtual_vector_cosin_store"
         

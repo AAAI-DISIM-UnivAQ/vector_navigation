@@ -5,7 +5,7 @@ database with normalized vectors and commands.
 """
 
 import numpy as np
-from Redis_vector_client import RedisVectorClient
+from src.redis_vector_client import RedisVectorClient
 
 
 def test_vector_search(vec_client: RedisVectorClient, embeddings, 
