@@ -86,3 +86,22 @@ pip install -R requirements.txt
 3. **Run start_exploration.py:** if you want to start the exploration
 4. **Run start_train.py:** this script must be launched in case of a new exploration to load the dataset onto the Redis server.
 5. **Run start_navigation.py:** starts the kNN navigation
+
+## Citation
+
+<!--[![Paper arXiv](https://img.shields.io/badge/arXiv-2603.XXXXX-b31b1b.svg)](https://arxiv.org/abs/2603.XXXXX)
+[![DOI](https://img.shields.io/badge/DOI-10.1109%2F...-blue.svg)](https://doi.org/10.1109/...)-->
+
+If you use this code or our work in your research, please cite our paper <!-- [paper on arXiv](https://arxiv.org/abs/2603.XXXXX)-->:
+<!--
+  doi={10.1109/EXAMPLE.2026.XXXXXXX},
+  url={[https://arxiv.org/abs/2603.XXXXX](https://arxiv.org/abs/2603.XXXXX)} -->
+```bibtex
+@inproceedings{degasperis2026rover,
+  title={Rover Navigation Leveraging Obstacle Perception with k-NN Vector-Space Clustering},
+  author={De Gasperis, Giovanni and Facchini, Sante Dino and Iaconi, Luigi},
+  booktitle={Proceedings of the 23rd International Conference on Informatics in Control, Automation and Robotics (ICINCO)},  
+  year={2026},
+  address={Angers, France}
+}
+
